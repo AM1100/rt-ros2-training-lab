@@ -1,0 +1,38 @@
+rosbag2_bagfile_information:
+  version: 9
+  storage_identifier: mcap
+  duration:
+    nanoseconds: 3833333333
+  starting_time:
+    nanoseconds_since_epoch: 1700000000000000000
+  message_count: 232
+  topics_with_message_count:
+    - topic_metadata:
+        name: /ball/detection
+        type: vision_msgs/msg/Detection2DArray
+        serialization_format: cdr
+        offered_qos_profiles:
+          []
+        type_description_hash: ""
+      message_count: 116
+    - topic_metadata:
+        name: /camera/image_raw
+        type: sensor_msgs/msg/Image
+        serialization_format: cdr
+        offered_qos_profiles:
+          []
+        type_description_hash: ""
+      message_count: 116
+  compression_format: ""
+  compression_mode: ""
+  relative_file_paths:
+    - reference_bag_0.mcap
+  files:
+    - path: reference_bag_0.mcap
+      starting_time:
+        nanoseconds_since_epoch: 1700000000000000000
+      duration:
+        nanoseconds: 3833333333
+      message_count: 464
+  custom_data: ~
+  ros_distro: jazzy

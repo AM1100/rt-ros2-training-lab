@@ -1,0 +1,10 @@
+string bag_uri
+int32 start_frame
+int32 frame_count
+---
+int32 frames_processed
+int32 detections_found
+string message
+---
+int32 frames_processed
+int32 detections_found

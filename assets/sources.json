@@ -1,0 +1,36 @@
+[
+  {
+    "clip": "clip_a.mp4",
+    "original": "https://commons.wikimedia.org/wiki/File:Basketball-Shot-Types-and-Shot-Success-in-Different-Levels-of-Competitive-Basketball-pone.0128885.s003.ogv",
+    "total_frames": 116,
+    "crop_xyxy": [
+      540,
+      130,
+      1080,
+      520
+    ],
+    "output_size": [
+      416,
+      300
+    ],
+    "fps": 30,
+    "sha256": "4e06c8807858d66ba55e8850c329efb7c9b5332440d2a3ffa0bd83539be5d869"
+  },
+  {
+    "clip": "clip_b.mp4",
+    "original": "https://commons.wikimedia.org/wiki/File:Basketball-Shot-Types-and-Shot-Success-in-Different-Levels-of-Competitive-Basketball-pone.0128885.s007.ogv",
+    "total_frames": 101,
+    "crop_xyxy": [
+      615,
+      104,
+      1205,
+      530
+    ],
+    "output_size": [
+      416,
+      300
+    ],
+    "fps": 30,
+    "sha256": "b2f7365838a3552ab0cc06164a082d870bd5d2be7cee3d36ff098a9165e5314a"
+  }
+]
