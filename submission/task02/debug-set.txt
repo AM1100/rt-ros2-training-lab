@@ -1,0 +1,4 @@
+$ ros2 param set /detector minimum_fill 1.0
+Set parameter successful
+
+exit=0

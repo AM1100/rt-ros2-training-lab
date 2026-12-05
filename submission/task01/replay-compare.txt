@@ -1,0 +1,10 @@
+$ python3 /home/yang/Documents/Codex/2026-11-13/https-gcnhkq914dqv-feishu-cn-wiki-joxswv4pzipcdckvl0mcqknhnag/work/dec06/ros/ros2_ws/scripts/compare_replay.py /home/yang/Documents/Codex/2026-11-13/https-gcnhkq914dqv-feishu-cn-wiki-joxswv4pzipcdckvl0mcqknhnag/work/dec06/ros/assets/reference_bag /home/yang/Documents/Codex/2026-11-13/https-gcnhkq914dqv-feishu-cn-wiki-joxswv4pzipcdckvl0mcqknhnag/work/dec06/ros/runs/verify-1/replay_results
+Recorded raw stamps: 116
+Raw stamps without detections messages: original=0, replay=0
+Result stamps without recorded raw frame: original=0, replay=0
+Paired stamps: 116, empty/non-empty mismatches: 0
+Maximum paired box coordinate/size difference: 0 px
+/home/yang/Documents/Codex/2026-11-13/https-gcnhkq914dqv-feishu-cn-wiki-joxswv4pzipcdckvl0mcqknhnag/work/dec06/ros/ros2_ws/scripts/compare_replay.py:21: DeprecationWarning: Use read_next_ext() which returns both send and receive timestamps instead of just receive timestamp.
+  _, payload, _ = reader.read_next()
+
+exit=0

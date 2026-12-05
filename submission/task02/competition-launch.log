@@ -1,0 +1,16 @@
+[INFO] [launch]: All log files can be found below /home/yang/.ros/log/2026-12-06-01-09-44-043792-Ubuntu-23149
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [detector-1]: process started with pid [23185]
+[INFO] [preview-2]: process started with pid [23186]
+[INFO] [video_source-3]: process started with pid [23187]
+[detector-1] [INFO] [1796490584.549855388] [detector]: Effective minimum_fill=0.58
+[video_source-3] [INFO] [1796490584.586177757] [video_source]: Source started at 30 fps
+[detector-1] [INFO] [1796490584.612358200] [detector]: subscription_depth=10 pending_policy=inline
+[preview-2] [INFO] [1796490585.615702214] [preview]: STATS received=0 valid=0 detected=0
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [video_source-3]: sending signal 'SIGINT' to process[video_source-3]
+[INFO] [preview-2]: sending signal 'SIGINT' to process[preview-2]
+[INFO] [detector-1]: sending signal 'SIGINT' to process[detector-1]
+[INFO] [video_source-3]: process has finished cleanly [pid 23187]
+[INFO] [detector-1]: process has finished cleanly [pid 23185]
+[INFO] [preview-2]: process has finished cleanly [pid 23186]

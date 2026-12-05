@@ -75,3 +75,73 @@ python3 ros2_ws/scripts/benchmark.py assets/clip_a.mp4 runs/task04_a_fifo --poli
 [素材说明与来源](assets/README.md)列出两段输入、验收帧和录包构成。不要提交 `build/`、`install/`、`log/` 或运行时生成的录包。可用 [测量记录表](submission/task04-metrics.csv)填写 A 的两组和 B 的复验。修改个人 README，列出你提交的四题入口和复跑参数。
 
 节点框架源于 RT 视觉组 [篮球检测 ROS 2 示范](https://github.com/Ecrypted-Data/rt-basketball-output-lab/tree/bf48abf5de2e0d5f32d2bb0fd86c30b7080580d9/ros2_ws)。本仓库使用另两段录像和相应的起始配置。
+
+## 第 8 章验收记录
+
+本次在原生 Ubuntu 26.04、ROS 2 Lyrical 与系统 Python 3.14 实跑。与题面 WSL Ubuntu 24.04／Jazzy 的差异在此登记。两个包均从空构建目录构建成功。验收方可在 Jazzy 按上文安装依赖和构建。以下命令均在仓库根目录执行，建议为本作业选择空闲的 `ROS_DOMAIN_ID`。
+
+### 任务一 · 同一检测节点换源
+
+```bash
+ros2 launch ball_vision ball_pipeline.launch.py input:=video video:="$PWD/assets/clip_a.mp4" loop:=false
+# 停止上面的视频模式后，启动录包模式。另开终端先启动检测话题录制。
+ros2 bag record -s mcap -o runs/replay_results --topics /ball/detection
+ros2 launch ball_vision ball_pipeline.launch.py input:=bag bag:="$PWD/assets/reference_bag" bag_rate:=0.5
+python3 ros2_ws/scripts/compare_replay.py assets/reference_bag runs/replay_results
+# 自动跑两种模式并重做题面三帧证据，使用新的输出目录。
+python3 ros2_ws/scripts/verify_exercises.py 1 runs/check-task01
+```
+
+两路共用 `/camera/image_raw`、`sensor_msgs/msg/Image` 和 `/ball/detection`、`vision_msgs/msg/Detection2DArray`。实测两路均只有一个图像发布者，分别为 `video_source` 和 `rosbag2_player`。检测数组继承源图 header。在录像模式用供图时刻，在回放模式用 MCAP 中原有的采集时间戳。回放过滤为原图话题，检测结果单独录制。历史时间戳仍用于配对，预览关闭实时帧龄判定。
+
+116 个原图时间戳全部配对，原包和新包各 0 个未配对，无空与非空不一致，框坐标和宽高最大差均为 0 px。指定帧 80、94、104 的检测数是 1、0、1，第 94 帧保留带源时间戳的空数组。见 [换源证据](submission/task01/)。
+
+### 任务二 · 配置预检与动态改参
+
+```bash
+ros2 launch ball_vision ball_pipeline.launch.py mode:=competition   config:="$PWD/ros2_ws/src/ball_vision/config/competition.yaml" video:="$PWD/assets/clip_a.mp4"
+# 另开一次调试模式。未传 config 时检测参数使用节点默认值。
+ros2 launch ball_vision ball_pipeline.launch.py mode:=debug video:="$PWD/assets/clip_a.mp4"
+ros2 param get /detector minimum_fill
+ros2 param set /detector minimum_fill 1.0
+python3 ros2_ws/scripts/verify_exercises.py 2 runs/check-task02
+```
+
+比赛模式必须传显式配置，检查节点名和 `minimum_fill` 的浮点类型及范围后才创建节点。错节点名和整数两例都在启动检测链路之前退出，合法浮点 0.58 正常生效。调试模式可用节点默认 0.58，显式文件见 `config/debug.yaml`，有错误的显式文件会报原因，不默默退回默认。循环视频的同一片段帧 80 对应日志帧 80 和 196。通过各次源时间戳关联预览记录，在同一进程把 0.58 改成浮点数 1.0 后，检测数从 1 变为 0。见 [配置和改参证据](submission/task02/)。
+
+### 任务三 · 快照服务和复查动作
+
+```bash
+ros2 launch ball_vision ball_pipeline.launch.py video:="$PWD/assets/clip_a.mp4"   paused:=true snapshot_input:=true review:=true
+ros2 service call /preview/save_snapshot std_srvs/srv/Trigger '{}'
+ros2 param set /video_source paused false
+# 有带绿圈的标注画面时调用同一服务
+ros2 service call /preview/save_snapshot std_srvs/srv/Trigger '{}'
+ros2 run ball_vision review_client "$PWD/assets/reference_bag" --start-frame 75 --frame-count 30
+ros2 run ball_vision review_client "$PWD/assets/reference_bag" --start-frame 15 --frame-count 90 --cancel-after 0.5
+python3 ros2_ws/scripts/verify_exercises.py 3 runs/check-task03
+```
+
+快照是一次短请求，服务立即返回失败原因或实际 PNG 路径。录像复查跨帧耗时，动作用于反馈进度、取消及接收最终统计。实测无帧返回失败，有帧保存带圈 PNG。75 起处理 30 帧，检出 6 帧，终态 `SUCCEEDED`。15 起取消的实测终态 `CANCELED`，返回已处理 24 帧和 0 检出。见 [服务和动作记录](submission/task03/)。
+
+### 任务四 · 实时预览与原图复盘
+
+```bash
+python3 ros2_ws/scripts/benchmark.py assets/clip_a.mp4 runs/check-a-fifo --policy fifo --valid-age-ms 100
+python3 ros2_ws/scripts/benchmark.py assets/clip_a.mp4 runs/check-a-latest --policy latest --valid-age-ms 100
+python3 ros2_ws/scripts/benchmark.py assets/clip_b.mp4 runs/check-b-latest --policy latest --valid-age-ms 100
+python3 ros2_ws/scripts/verify_exercises.py 4 runs/check-pause
+```
+
+场边队友以 100 ms 内到达的结果判断当前画面是否检出。三组均为 30 FPS，单帧处理至少 50 ms，Best Effort、订阅深度 1。A 的 FIFO 待处理队列上限为 10，latest 在应用队列只保留一个待处理帧，正在处理的帧继续运行。A 的 FIFO 有效 1/86、P95 为 453.28 ms。latest 有效 78/78、P95 为 82.98 ms，选择 latest。B 保持同设置，有效 68/68、P95 为 82.91 ms，支持这一选择。latest 对 A、B 分别跳过 38、33 张，独立录包依然保全原图 116/116 和 101/101，均为 0 缺录。这个结论适用于当前负载、主机与两段素材。暂停约 2 秒时依次出现 `STALE` 和 `STREAM_LOST`，恢复后重新收到 `NO_DETECTION`。结果收到时在有效期内，继续静置超过期限后仍会变为 `STALE`。
+
+[测量汇总](submission/task04-metrics.csv)和[逐帧与暂停证据](submission/task04/)都保留了实际数值。源端与入包原图按 header 时间戳交集统计，缺录列表各组为空。P95 由预览实际收到的结果按最近秩计算。
+
+## 第 9 章 · 感知链路复盘
+
+第 9 章正文以方法和案例为主，课末转入大任务。本笔记把它的时间对齐和降级要求应用到第 8 章的链路。
+
+- **观测契约。** 2D 检测输出保存源图 `stamp` 和 `frame_id`，匹配不到球时交付同一时间戳的空数组。若下游要用米制球位置，需要先用经过标定的几何或深度观测求 3D 点，再用图像采集时刻查 tf2。相机相对车体的外参是静态关系，车体对里程计坐标系的位姿随时间变化。另记录处理延迟，供预览筛除过期结果。
+- **质量与降级。** `MEASURED` 表示有有效观测，`PREDICTED` 只在经验证的短缺测范围内使用并附预测年龄，超时、TF查不到或输入中断时标记 `INVALID`。第 8 章帧 94 是已收到一帧但没有球，暂停后的 `STREAM_LOST` 才是结果流中断。颜色和神经网络同用一台相机时，两路都受相机断流和强遮挡影响。要验证冗余，需单独注入这一共因故障。
+- **时间偏差小实验。** `python3 submission/chapter09-tf2-check.py` 用 ROS 2 tf2 缓存做可复跑的合成检查，代表车体沿里程计 x 轴以 1.5 m/s 匀速平移，相机外参固定，姿态保持不变。保持同一时刻的相机点，只改变查询的动态位姿时间。0、40、80、120 ms 偏移使位置误差分别为 0、0.06、0.12、0.18 m。240 ms 超出缓存给出 `INVALID`，取最新位姿的误差为 0.30 m。结果见 [tf2 读数](submission/chapter09-tf2-check.txt)，这是受控合成结果，实际机器人仍需独立测量复核。
+- **工程取舍。** 先用单路基线保存可复跑的原图、检测、坐标变换与独立参考。新增传感器时按同素材关掉该路做消融，并单独注入延时、假阳性和断流。第 8 章的证据支持把预览可丢帧的队列放在检测执行层，同时直录源图以便离线复盘。未来融合是否改善实际测距，需要在对应工况上另测误差、时效与降级是否可靠。

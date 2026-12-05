@@ -1,0 +1,33 @@
+[INFO] [launch]: All log files can be found below /home/yang/.ros/log/2026-12-06-01-08-24-093576-Ubuntu-20749
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [detector-1]: process started with pid [20785]
+[INFO] [preview-2]: process started with pid [20786]
+[INFO] [video_source-3]: process started with pid [20787]
+[detector-1] [INFO] [1796490504.667126905] [detector]: Effective minimum_fill=0.58
+[video_source-3] [INFO] [1796490504.709684268] [video_source]: Source started at 30 fps
+[detector-1] [INFO] [1796490504.734070976] [detector]: subscription_depth=1 pending_policy=fifo
+[preview-2] [INFO] [1796490505.740656080] [preview]: STATS received=0 valid=0 detected=0
+[preview-2] [INFO] [1796490506.732064018] [preview]: STATS received=0 valid=0 detected=0
+[preview-2] [INFO] [1796490507.732142805] [preview]: STATS received=0 valid=0 detected=0
+[preview-2] [INFO] [1796490508.732037798] [preview]: STATS received=0 valid=0 detected=0
+[preview-2] [INFO] [1796490509.732195262] [preview]: STATS received=0 valid=0 detected=0
+[preview-2] [INFO] [1796490510.732221270] [preview]: STATS received=0 valid=0 detected=0
+[preview-2] [INFO] [1796490511.161834646] [preview]: STATE NO_DETECTION
+[preview-2] [INFO] [1796490511.211773479] [preview]: STATE STALE
+[preview-2] [INFO] [1796490511.732180573] [preview]: STATS received=12 valid=1 detected=0
+[video_source-3] [INFO] [1796490512.036353528] [video_source]: Frame 30
+[preview-2] [INFO] [1796490512.732035241] [preview]: STATS received=32 valid=1 detected=0
+[video_source-3] [INFO] [1796490513.036268449] [video_source]: Frame 60
+[preview-2] [INFO] [1796490513.732183527] [preview]: STATS received=52 valid=1 detected=0
+[video_source-3] [INFO] [1796490514.036423698] [video_source]: Frame 90
+[preview-2] [INFO] [1796490514.732178457] [preview]: STATS received=72 valid=1 detected=0
+[video_source-3] [INFO] [1796490514.936117201] [video_source]: END_OF_INPUT frames=116
+[preview-2] [INFO] [1796490515.732124616] [preview]: STATS received=86 valid=1 detected=0
+[preview-2] [INFO] [1796490515.932058473] [preview]: STATE STREAM_LOST
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [video_source-3]: sending signal 'SIGINT' to process[video_source-3]
+[INFO] [preview-2]: sending signal 'SIGINT' to process[preview-2]
+[INFO] [detector-1]: sending signal 'SIGINT' to process[detector-1]
+[INFO] [preview-2]: process has finished cleanly [pid 20786]
+[INFO] [video_source-3]: process has finished cleanly [pid 20787]
+[INFO] [detector-1]: process has finished cleanly [pid 20785]

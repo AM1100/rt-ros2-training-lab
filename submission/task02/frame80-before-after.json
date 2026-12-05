@@ -1,0 +1,20 @@
+[
+  {
+    "threshold": 0.58,
+    "clip_frame": 80,
+    "trace_frame": 80,
+    "stamp_ns": "1796490590428138660",
+    "receive_ns": "1796490590430345502",
+    "age_ms": "2.206842",
+    "detections": "1"
+  },
+  {
+    "threshold": 1.0,
+    "clip_frame": 80,
+    "trace_frame": 196,
+    "stamp_ns": "1796490595261368888",
+    "receive_ns": "1796490595262922691",
+    "age_ms": "1.553803",
+    "detections": "0"
+  }
+]

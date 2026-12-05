@@ -1,8 +1,13 @@
+from pathlib import Path
 from time import monotonic_ns
+
+import cv2
+from cv_bridge import CvBridge, CvBridgeError
 
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Image
+from std_srvs.srv import Trigger
 from vision_msgs.msg import Detection2DArray
 
 from .trace import Trace, image_qos, stamp_ns
@@ -25,7 +30,10 @@ class Preview(Node):
         self.create_subscription(Detection2DArray, "/ball/detection", self.receive, 10)
         self.latest_debug_image = None
         if self.declare_parameter("snapshot_input", False).value:
+            self.bridge = CvBridge()
+            self.snapshot_dir = Path(self.declare_parameter("snapshot_dir", "runs/snapshots").value)
             self.create_subscription(Image, "/ball/debug_image", self.cache_image, image_qos(1))
+            self.create_service(Trigger, "/preview/save_snapshot", self.save_snapshot)
         self.create_timer(0.025, self.check_timeout)
         self.create_timer(1.0, self.report)
 
@@ -63,6 +71,24 @@ class Preview(Node):
 
     def cache_image(self, message):
         self.latest_debug_image = message
+
+    def save_snapshot(self, _request, response):
+        image = self.latest_debug_image
+        if image is None:
+            response.message = "No annotated image has been received"
+            return response
+        try:
+            path = self.snapshot_dir.resolve() / f"snapshot-{stamp_ns(image.header)}.png"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            frame = self.bridge.imgmsg_to_cv2(image, desired_encoding="bgr8")
+            if not cv2.imwrite(str(path), frame):
+                raise OSError(f"Could not write {path}")
+        except (OSError, cv2.error, CvBridgeError) as error:
+            response.message = str(error)
+            return response
+        response.success = True
+        response.message = str(path)
+        return response
 
 
 def main():

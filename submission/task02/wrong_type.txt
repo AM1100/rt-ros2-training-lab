@@ -1,0 +1,6 @@
+$ ros2 launch ball_vision ball_pipeline.launch.py video:=/home/yang/Documents/Codex/2026-11-13/https-gcnhkq914dqv-feishu-cn-wiki-joxswv4pzipcdckvl0mcqknhnag/work/dec06/ros/assets/clip_a.mp4 mode:=competition config:=/home/yang/Documents/Codex/2026-11-13/https-gcnhkq914dqv-feishu-cn-wiki-joxswv4pzipcdckvl0mcqknhnag/work/dec06/ros/cases/params/wrong_type.yaml
+[INFO] [launch]: All log files can be found below /home/yang/.ros/log/2026-12-06-01-09-43-418883-Ubuntu-23080
+[INFO] [launch]: Default logging verbosity is set to INFO
+[ERROR] [launch]: Caught exception in launch (see debug for traceback): /home/yang/Documents/Codex/2026-11-13/https-gcnhkq914dqv-feishu-cn-wiki-joxswv4pzipcdckvl0mcqknhnag/work/dec06/ros/cases/params/wrong_type.yaml: detector.minimum_fill must be a float, got int
+
+exit=1

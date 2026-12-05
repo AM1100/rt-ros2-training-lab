@@ -138,7 +138,7 @@ def main():
         wait_for("STATS", launch_log, launch)
         with run_logged([
             "ros2", "bag", "record", "-s", "mcap", "-o", str(directory / "bag"),
-            "/camera/image_raw", "/ball/detection",
+            "--topics", "/camera/image_raw", "/ball/detection",
         ], record_log) as record:
             wait_for("Subscribed to topic '/camera/image_raw'", record_log, record)
             wait_for("Subscribed to topic '/ball/detection'", record_log, record)

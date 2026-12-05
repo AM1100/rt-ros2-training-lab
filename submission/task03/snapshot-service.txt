@@ -1,0 +1,4 @@
+request before unpause: success=False
+message=No annotated image has been received
+request with detection: success=True
+message=/home/yang/Documents/Codex/2026-11-13/https-gcnhkq914dqv-feishu-cn-wiki-joxswv4pzipcdckvl0mcqknhnag/work/dec06/ros/runs/snapshots/snapshot-1796490607294679468.png

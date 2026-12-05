@@ -1,0 +1,51 @@
+[
+  {
+    "frame": 80,
+    "stamp_ns": 1700000002666666666,
+    "frame_id": "camera_optical_frame",
+    "original_boxes": [
+      [
+        108.0,
+        82.0,
+        60.0,
+        60.0
+      ]
+    ],
+    "recomputed_boxes": [
+      [
+        108.0,
+        82.0,
+        60.0,
+        60.0
+      ]
+    ]
+  },
+  {
+    "frame": 94,
+    "stamp_ns": 1700000003133333333,
+    "frame_id": "camera_optical_frame",
+    "original_boxes": [],
+    "recomputed_boxes": []
+  },
+  {
+    "frame": 104,
+    "stamp_ns": 1700000003466666666,
+    "frame_id": "camera_optical_frame",
+    "original_boxes": [
+      [
+        47.0,
+        111.0,
+        70.0,
+        70.0
+      ]
+    ],
+    "recomputed_boxes": [
+      [
+        47.0,
+        111.0,
+        70.0,
+        70.0
+      ]
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+digraph P {
+  graph [rankdir=LR, bgcolor="#ffffff", pad=".22", nodesep=".28", ranksep=".36",
+         fontname="DejaVu Sans", labelloc=t, label="ROS 2 source swap | one image publisher per launch"];
+  node [shape=box, style="rounded,filled", color="#50647c", fillcolor="#eaf2fb",
+        fontname="DejaVu Sans", fontsize=11, margin=".14,.10"];
+  edge [color="#50647c", fontname="DejaVu Sans", fontsize=10];
+  subgraph cluster_v {
+    label="Video mode"; color="#abc0d7"; style=rounded;
+    vsrc [label="/video_source\nclip_a.mp4"];
+    vimg [label="/camera/image_raw\nsensor_msgs/msg/Image", fillcolor="#f4f7f9"];
+    vdet [label="/detector"];
+    vout [label="/ball/detection\nvision_msgs/msg/Detection2DArray", fillcolor="#f4f7f9"];
+    vprev [label="/preview"];
+    vsrc -> vimg -> vdet -> vout -> vprev;
+  }
+  subgraph cluster_b {
+    label="Bag replay mode"; color="#abc0d7"; style=rounded;
+    bsrc [label="/rosbag2_player\nreference_bag: raw image only"];
+    bimg [label="/camera/image_raw\nsensor_msgs/msg/Image", fillcolor="#f4f7f9"];
+    bdet [label="/detector"];
+    bout [label="/ball/detection\nvision_msgs/msg/Detection2DArray", fillcolor="#f4f7f9"];
+    bprev [label="/preview"];
+    rec [label="New detection-only MCAP"];
+    bsrc -> bimg -> bdet -> bout -> bprev;
+    bout -> rec;
+  }
+}

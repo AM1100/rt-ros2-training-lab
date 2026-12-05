@@ -1,0 +1,4 @@
+$ ros2 param get /detector minimum_fill
+Double value is: 0.58
+
+exit=0

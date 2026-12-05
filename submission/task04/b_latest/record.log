@@ -1,0 +1,14 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796490532.282629622] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1796490532.282638508] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1796490532.286622066] [rosbag2_recorder]: Starting recording to '/home/yang/Documents/Codex/2026-11-13/https-gcnhkq914dqv-feishu-cn-wiki-joxswv4pzipcdckvl0mcqknhnag/work/dec06/ros/runs/task04_b_latest/bag'
+[WARN] [1796490532.286639428] [rosbag2_recorder]: No input serialization format specified, using default rmw serialization format: 'cdr'.
+[INFO] [1796490532.287608447] [rosbag2_recorder]: Listening for topics...
+[INFO] [1796490532.287621321] [rosbag2_recorder]: Recording...
+[INFO] [1796490532.287646969] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1796490532.392308066] [rosbag2_recorder]: Subscribed to topic '/camera/image_raw'
+[INFO] [1796490532.393755158] [rosbag2_recorder]: Subscribed to topic '/ball/detection'
+[INFO] [1796490532.393768112] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1796490532.393772079] [rosbag2_recorder]: Topics discovery stopped.
+[INFO] [1796490541.956532667] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1796490541.957603988] [rosbag2_recorder]: Recording stopped
+[INFO] [1796490541.958095216] [rosbag2_recorder]: Event publisher thread: Exited

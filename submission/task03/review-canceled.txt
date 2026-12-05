@@ -1,0 +1,9 @@
+$ ros2 run ball_vision review_client /home/yang/Documents/Codex/2026-11-13/https-gcnhkq914dqv-feishu-cn-wiki-joxswv4pzipcdckvl0mcqknhnag/work/dec06/ros/assets/reference_bag --start-frame 15 --frame-count 90 --cancel-after 0.5
+Goal accepted
+Feedback: 10 frames, 0 detections
+Feedback: 20 frames, 0 detections
+Cancellation acknowledged
+Status: CANCELED
+Result: Canceled; these counts are partial; frames=24; detections=0
+
+exit=0
